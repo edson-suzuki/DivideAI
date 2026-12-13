@@ -14,10 +14,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 class MainActivity : AppCompatActivity() {
 
     private lateinit var banco: DatabaseHandler
-    private lateinit var btCadatroPessoa : Button
-    private lateinit var btLancarDespesas : Button
-    private lateinit var btRatearConta : Button
-    private lateinit var btIniciarNovoRateio : Button
+    private lateinit var btCadastroPessoa: Button
+    private lateinit var btLancarDespesas: Button
+    private lateinit var btRatearConta: Button
+    private lateinit var btIniciarNovoRateio: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,18 +32,18 @@ class MainActivity : AppCompatActivity() {
         }
 
         banco = DatabaseHandler(this)
-        btCadatroPessoa = findViewById(R.id.btCadastroPessoa)
+        btCadastroPessoa = findViewById(R.id.btCadastroPessoa)
         btLancarDespesas = findViewById(R.id.btLancarDespesas)
         btRatearConta = findViewById(R.id.btRatearConta)
         btIniciarNovoRateio = findViewById(R.id.btIniciarNovoRateio)
 
-        btCadatroPessoa.setOnClickListener {
-            val intent = Intent( this, cadastroPessoa::class.java)
+        btCadastroPessoa.setOnClickListener {
+            val intent = Intent(this, CadastroPessoa::class.java)
             startActivity(intent)
         }
 
         btLancarDespesas.setOnClickListener {
-            val intent = Intent( this, LancarDespesas::class.java)
+            val intent = Intent(this, LancarDespesas::class.java)
             startActivity(intent)
         }
 
@@ -61,29 +61,26 @@ class MainActivity : AppCompatActivity() {
         val qtdPessoas = banco.buscarPessoasParaRatear().size
         val qtdDespesas = banco.buscarDespesas().size
 
-        if (qtdPessoas == 0 && qtdDespesas == 0) {
+        if ((qtdPessoas == 0) && (qtdDespesas == 0)) {
             Toast.makeText(
                 this,
-                "O rateio atual já está vazio. Cadastre pessoas para começar.",
-                Toast.LENGTH_SHORT
+                getString(R.string.toast_rateio_vazio),
+                Toast.LENGTH_SHORT,
             ).show()
             return
         }
 
         MaterialAlertDialogBuilder(this)
-            .setTitle("Iniciar novo rateio?")
-            .setMessage(
-                "Isso irá apagar $qtdPessoas participante(s) e $qtdDespesas despesa(s) do rateio atual.\n\n" +
-                    "Os nomes salvos para autocompletar serão mantidos."
-            )
-            .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Limpar e iniciar") { _, _ ->
+            .setTitle(R.string.dialog_novo_rateio_titulo)
+            .setMessage(getString(R.string.dialog_novo_rateio_mensagem, qtdPessoas, qtdDespesas))
+            .setNegativeButton(R.string.dialog_cancelar, null)
+            .setPositiveButton(R.string.dialog_limpar_iniciar) { _, _ ->
                 banco.limparDespesas()
                 banco.limparPessoaParaRatear()
                 Toast.makeText(
                     this,
-                    "Novo rateio iniciado! Dados do rateio anterior foram limpos.",
-                    Toast.LENGTH_SHORT
+                    getString(R.string.toast_novo_rateio_iniciado),
+                    Toast.LENGTH_SHORT,
                 ).show()
             }
             .show()

@@ -16,7 +16,7 @@ import com.example.divideai.entity.Despesa
 
 class LancarDespesas : AppCompatActivity() {
 
-    private lateinit var banco : DatabaseHandler
+    private lateinit var banco: DatabaseHandler
     private lateinit var etValor: EditText
     private lateinit var cbDespesaCompartilhada: CheckBox
     private lateinit var btAdicionarDespesa: Button
@@ -24,7 +24,6 @@ class LancarDespesas : AppCompatActivity() {
     private lateinit var spQuemPaga: Spinner
 
     override fun onCreate(savedInstanceState: Bundle?) {
-
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
@@ -56,8 +55,8 @@ class LancarDespesas : AppCompatActivity() {
             val textoValor = etValor.text.toString().replace(",", ".").trim()
             val valor = textoValor.toDoubleOrNull()
 
-            if (valor == null || valor <= 0.0) {
-                etValor.error = "Informe um valor válido"
+            if ((valor == null) || (valor <= 0.0)) {
+                etValor.error = getString(R.string.error_valor_invalido)
                 return@setOnClickListener
             }
 
@@ -71,8 +70,8 @@ class LancarDespesas : AppCompatActivity() {
             if (!compartilhada && pessoaSelecionada.isNullOrBlank()) {
                 Toast.makeText(
                     this,
-                    "Cadastre pessoas antes de lançar despesa específica.",
-                    Toast.LENGTH_SHORT
+                    getString(R.string.toast_cadastre_pessoas),
+                    Toast.LENGTH_SHORT,
                 ).show()
                 return@setOnClickListener
             }
@@ -80,16 +79,24 @@ class LancarDespesas : AppCompatActivity() {
             val despesa = Despesa(
                 valor = valor,
                 compartilhada = compartilhada,
-                pessoaNome = pessoaSelecionada
+                pessoaNome = pessoaSelecionada,
             )
             val idInserido = banco.inserirDespesa(despesa)
             if (idInserido != -1L) {
-                Toast.makeText(this, "Despesa adicionada!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    getString(R.string.toast_despesa_adicionada),
+                    Toast.LENGTH_SHORT,
+                ).show()
                 etValor.setText("")
                 cbDespesaCompartilhada.isChecked = false
                 spQuemPaga.isEnabled = true
             } else {
-                Toast.makeText(this, "Erro ao salvar a despesa.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    getString(R.string.toast_erro_salvar_despesa),
+                    Toast.LENGTH_SHORT,
+                ).show()
             }
         }
     }

@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".cadastroPessoa">
+    tools:context=".CadastroPessoa">
 
     <include
         android:id="@+id/cabecalho"
@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
-        android:text="Nome:"
+        android:text="@string/label_nome"
         android:textSize="18sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cabecalho" />
@@ -33,7 +33,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
-        android:hint="Digite o nome do cadastro"
+        android:autofillHints="name"
+        android:hint="@string/hint_nome_cadastro"
         android:inputType="text|textPersonName|textCapWords"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="@+id/textView"
@@ -44,7 +45,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
-        android:text="Cadastrar"
+        android:text="@string/btn_cadastrar"
         app:layout_constraintStart_toStartOf="@+id/actvNome"
         app:layout_constraintTop_toBottomOf="@+id/actvNome" />
 
@@ -53,7 +54,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:text="Voltar"
+        android:text="@string/btn_voltar"
         app:layout_constraintStart_toEndOf="@+id/btCadastrar"
         app:layout_constraintTop_toTopOf="@+id/btCadastrar" />
 </androidx.constraintlayout.widget.ConstraintLayout>

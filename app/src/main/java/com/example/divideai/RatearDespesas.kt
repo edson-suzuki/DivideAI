@@ -19,14 +19,13 @@ import kotlin.math.abs
 
 class RatearDespesas : AppCompatActivity() {
 
-    private lateinit var banco : DatabaseHandler
-    private lateinit var lvResultadoRateio : ListView
+    private lateinit var banco: DatabaseHandler
+    private lateinit var lvResultadoRateio: ListView
     private lateinit var tvResumoTotal: TextView
     private lateinit var tvInfoArredondamento: TextView
     private lateinit var btVoltar: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
-
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
@@ -71,7 +70,7 @@ class RatearDespesas : AppCompatActivity() {
             val adapterVazio = ArrayAdapter(
                 this,
                 android.R.layout.simple_list_item_1,
-                listOf("Nenhuma pessoa cadastrada para o rateio.")
+                listOf(getString(R.string.nenhuma_pessoa_cadastrada)),
             )
             lvResultadoRateio.adapter = adapterVazio
             return
@@ -79,7 +78,7 @@ class RatearDespesas : AppCompatActivity() {
 
         val totalCompartilhadoCentavos = despesas
             .filter { it.compartilhada }
-            .sumOf { paraCentavos(it.valor) }
+            .sumOf { despesa -> paraCentavos(despesa.valor) }
 
         val cotaCompartilhadaCentavos = BigDecimal(totalCompartilhadoCentavos)
             .divide(BigDecimal(pessoas.size), 0, RoundingMode.HALF_UP)
@@ -93,12 +92,12 @@ class RatearDespesas : AppCompatActivity() {
 
         // Adiciona as despesas específicas de cada pessoa
         var totalEspecificasCentavos = 0L
-        for (despesa in despesas) {
-            if (!despesa.compartilhada && despesa.pessoaNome != null) {
-                val valorCentavos = paraCentavos(despesa.valor)
+        for ((_, valor, compartilhada, pessoaNome) in despesas) {
+            if ((!compartilhada) && (pessoaNome != null)) {
+                val valorCentavos = paraCentavos(valor)
                 totalEspecificasCentavos += valorCentavos
-                val saldoAtual = totaisPorPessoaCentavos[despesa.pessoaNome] ?: 0L
-                totaisPorPessoaCentavos[despesa.pessoaNome] = saldoAtual + valorCentavos
+                val saldoAtual = totaisPorPessoaCentavos[pessoaNome] ?: 0L
+                totaisPorPessoaCentavos[pessoaNome] = saldoAtual + valorCentavos
             }
         }
 
@@ -106,12 +105,12 @@ class RatearDespesas : AppCompatActivity() {
         val somaAntesAjusteCentavos = totaisPorPessoaCentavos.values.sum()
         val diferencaCentavos = totalGeralDespesasCentavos - somaAntesAjusteCentavos
 
-        val formatoMoeda = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("pt-BR"))
+        val formatoMoeda = NumberFormat.getCurrencyInstance(Locale.getDefault())
 
         var pessoaAjustada: String? = null
         if (diferencaCentavos != 0L) {
             val maiorEntrada = totaisPorPessoaCentavos.maxByOrNull { it.value }
-            if (maiorEntrada != null && maiorEntrada.value + diferencaCentavos >= 0L) {
+            if ((maiorEntrada != null) && ((maiorEntrada.value + diferencaCentavos) >= 0L)) {
                 totaisPorPessoaCentavos[maiorEntrada.key] = maiorEntrada.value + diferencaCentavos
                 pessoaAjustada = maiorEntrada.key
             } else {
@@ -121,11 +120,11 @@ class RatearDespesas : AppCompatActivity() {
                 val ordenados = totaisPorPessoaCentavos.entries.sortedByDescending { it.value }
                 while (restante != 0L) {
                     var alterou = false
-                    for (entrada in ordenados) {
+                    for ((chave, _) in ordenados) {
                         if (restante == 0L) break
-                        val atual = totaisPorPessoaCentavos[entrada.key] ?: 0L
-                        if (atual + passo >= 0L) {
-                            totaisPorPessoaCentavos[entrada.key] = atual + passo
+                        val atual = totaisPorPessoaCentavos[chave] ?: 0L
+                        if ((atual + passo) >= 0L) {
+                            totaisPorPessoaCentavos[chave] = atual + passo
                             restante -= passo
                             alterou = true
                         }
@@ -135,24 +134,22 @@ class RatearDespesas : AppCompatActivity() {
             }
         }
 
-        val somaRateadaCentavos = totaisPorPessoaCentavos.values.sum()
         tvResumoTotal.visibility = View.VISIBLE
-        tvResumoTotal.text =
-            "Total das despesas: ${centavosParaMoeda(totalGeralDespesasCentavos, formatoMoeda)}  |  " +
-                "Soma rateada: ${centavosParaMoeda(somaRateadaCentavos, formatoMoeda)}"
+        tvResumoTotal.text = getString(
+            R.string.resumo_total_despesas,
+            centavosParaMoeda(totalGeralDespesasCentavos, formatoMoeda),
+        )
 
         if (diferencaCentavos != 0L) {
             val sinal = if (diferencaCentavos > 0L) "+" else "-"
             val valorDiferenca = centavosParaMoeda(abs(diferencaCentavos), formatoMoeda)
-            val detalhePessoa = if (pessoaAjustada != null) {
-                "em $pessoaAjustada (maior valor)"
-            } else {
-                "nos maiores valores"
-            }
+            val detalhePessoa = pessoaAjustada ?: getString(R.string.maiores_valores_detalhe)
             tvInfoArredondamento.visibility = View.VISIBLE
-            tvInfoArredondamento.text =
-                "Ajuste de arredondamento: $sinal$valorDiferenca compensado $detalhePessoa " +
-                    "para que a soma do rateio bata exatamente com o total das despesas."
+            tvInfoArredondamento.text = getString(
+                R.string.info_arredondamento,
+                "$sinal$valorDiferenca",
+                detalhePessoa,
+            )
         } else {
             tvInfoArredondamento.visibility = View.GONE
         }
@@ -164,7 +161,7 @@ class RatearDespesas : AppCompatActivity() {
         val adapter = ArrayAdapter(
             this,
             android.R.layout.simple_list_item_1,
-            linhasFormatadas
+            linhasFormatadas,
         )
         lvResultadoRateio.adapter = adapter
     }

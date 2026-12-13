@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
-        android:text="Valor:"
+        android:text="@string/label_valor"
         android:textSize="18sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cabecalho" />
@@ -31,8 +31,9 @@
         android:id="@+id/etValor"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:autofillHints=""
         android:ems="10"
-        android:hint="Digite o valor da despesa"
+        android:hint="@string/hint_valor_despesa"
         android:inputType="numberDecimal"
         app:layout_constraintStart_toStartOf="@+id/tvValor"
         app:layout_constraintTop_toBottomOf="@+id/tvValor" />
@@ -42,7 +43,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Despesa Compartilhada"
+        android:text="@string/cb_despesa_compartilhada"
         app:layout_constraintStart_toStartOf="@+id/etValor"
         app:layout_constraintTop_toBottomOf="@+id/etValor" />
 
@@ -51,7 +52,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Quem paga?"
+        android:text="@string/label_quem_paga"
         android:textSize="18sp"
         app:layout_constraintStart_toStartOf="@+id/cbDespesaCompartilhada"
         app:layout_constraintTop_toBottomOf="@+id/cbDespesaCompartilhada" />
@@ -69,7 +70,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
-        android:text="Adicionar Despesa"
+        android:text="@string/btn_adicionar_despesa"
         app:layout_constraintStart_toStartOf="@+id/spQuemPaga"
         app:layout_constraintTop_toBottomOf="@+id/spQuemPaga" />
 
@@ -78,7 +79,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:text="Voltar"
+        android:text="@string/btn_voltar"
         app:layout_constraintStart_toEndOf="@+id/btAdicionarDespesa"
         app:layout_constraintTop_toTopOf="@+id/btAdicionarDespesa" />
 

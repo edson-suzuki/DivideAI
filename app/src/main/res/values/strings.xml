@@ -1,3 +1,45 @@
 <resources>
     <string name="app_name">DivideAI</string>
+
+    <!-- MainActivity -->
+    <string name="btn_cadastro_pessoas">Cadastro de Pessoas</string>
+    <string name="desc_btn_cadastro_pessoas">Botão para cadastrar os participantes do rateio</string>
+    <string name="btn_lancar_despesas">Lançar Despesas</string>
+    <string name="desc_btn_lancar_despesas">Botão para informar os itens consumidos</string>
+    <string name="btn_ratear_conta">Ratear Conta</string>
+    <string name="desc_btn_ratear_conta">Botão para mostrar o rateio da despesa</string>
+    <string name="btn_iniciar_novo_rateio">Iniciar Novo Rateio</string>
+    <string name="desc_btn_iniciar_novo_rateio">Botão para limpar as despesas e participantes do rateio atual</string>
+    <string name="toast_rateio_vazio">O rateio atual já está vazio. Cadastre pessoas para começar.</string>
+    <string name="dialog_novo_rateio_titulo">Iniciar novo rateio?</string>
+    <string name="dialog_novo_rateio_mensagem">Isso irá apagar %1$d participante(s) e %2$d despesa(s) do rateio atual.\n\nOs nomes salvos para autocompletar serão mantidos.</string>
+    <string name="dialog_cancelar">Cancelar</string>
+    <string name="dialog_limpar_iniciar">Limpar e iniciar</string>
+    <string name="toast_novo_rateio_iniciado">Novo rateio iniciado! Dados do rateio anterior foram limpos.</string>
+
+    <!-- CadastroPessoa -->
+    <string name="label_nome">Nome:</string>
+    <string name="hint_nome_cadastro">Digite o nome do cadastro</string>
+    <string name="btn_cadastrar">Cadastrar</string>
+    <string name="btn_voltar">Voltar</string>
+    <string name="error_digite_nome">Digite um nome</string>
+    <string name="toast_pessoa_adicionada">%1$s adicionado!</string>
+
+    <!-- LancarDespesas -->
+    <string name="label_valor">Valor:</string>
+    <string name="hint_valor_despesa">Digite o valor da despesa</string>
+    <string name="cb_despesa_compartilhada">Despesa Compartilhada</string>
+    <string name="label_quem_paga">Quem paga?</string>
+    <string name="btn_adicionar_despesa">Adicionar Despesa</string>
+    <string name="error_valor_invalido">Informe um valor válido</string>
+    <string name="toast_cadastre_pessoas">Cadastre pessoas antes de lançar despesa específica.</string>
+    <string name="toast_despesa_adicionada">Despesa adicionada!</string>
+    <string name="toast_erro_salvar_despesa">Erro ao salvar a despesa.</string>
+
+    <!-- RatearDespesas -->
+    <string name="title_rateio_conta">Rateio da Conta</string>
+    <string name="resumo_total_despesas">Total das despesas: %1$s</string>
+    <string name="info_arredondamento">Arredondamento de %1$s para %2$s.</string>
+    <string name="nenhuma_pessoa_cadastrada">Nenhuma pessoa cadastrada para o rateio.</string>
+    <string name="maiores_valores_detalhe">os maiores valores</string>
 </resources>

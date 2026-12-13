@@ -12,7 +12,7 @@ import com.example.divideai.adapter.NomeListaAdapter
 import com.example.divideai.database.DatabaseHandler
 import com.example.divideai.entity.Pessoa
 
-class cadastroPessoa : AppCompatActivity() {
+class CadastroPessoa : AppCompatActivity() {
 
     private lateinit var banco: DatabaseHandler
     private lateinit var actvNome: AutoCompleteTextView
@@ -37,12 +37,6 @@ class cadastroPessoa : AppCompatActivity() {
         btVoltar = findViewById(R.id.btVoltar)
 
         val nomes = banco.listarNomesTodasPessoas().toMutableList()
-     /*   val adapter = ArrayAdapter(
-            this,
-            android.R.layout.simple_dropdown_item_1line,
-            nomes
-        )
-       */
         val adapter = NomeListaAdapter(this, nomes)
 
         actvNome.setAdapter(adapter)
@@ -51,7 +45,7 @@ class cadastroPessoa : AppCompatActivity() {
         btCadastrar.setOnClickListener {
             val nome = actvNome.text.toString().trim()
             if (nome.isEmpty()) {
-                actvNome.error = "Digite um nome"
+                actvNome.error = getString(R.string.error_digite_nome)
                 return@setOnClickListener
             }
 
@@ -69,7 +63,11 @@ class cadastroPessoa : AppCompatActivity() {
             adapter.notifyDataSetChanged()
 
             actvNome.text.clear()
-            Toast.makeText(this, "$nome adicionado!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                getString(R.string.toast_pessoa_adicionada, nome),
+                Toast.LENGTH_SHORT,
+            ).show()
         }
 
         btVoltar.setOnClickListener {

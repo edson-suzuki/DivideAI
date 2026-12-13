@@ -29,8 +29,8 @@
             android:id="@+id/btCadastroPessoa"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:contentDescription="Botão para cadastrar os participantes do rateio"
-            android:text="Cadastro de Pessoas"
+            android:contentDescription="@string/desc_btn_cadastro_pessoas"
+            android:text="@string/btn_cadastro_pessoas"
             android:textAlignment="center" />
 
         <Button
@@ -38,8 +38,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:contentDescription="Botão para informar os itens consumidos"
-            android:text="Lançar Despesas"
+            android:contentDescription="@string/desc_btn_lancar_despesas"
+            android:text="@string/btn_lancar_despesas"
             android:textAlignment="center" />
 
         <Button
@@ -47,8 +47,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:contentDescription="Botão para mostrar o rateio da despesa"
-            android:text="Ratear Conta"
+            android:contentDescription="@string/desc_btn_ratear_conta"
+            android:text="@string/btn_ratear_conta"
             android:textAlignment="center" />
 
         <Button
@@ -57,8 +57,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:contentDescription="Botão para limpar as despesas e participantes do rateio atual"
-            android:text="Iniciar Novo Rateio"
+            android:contentDescription="@string/desc_btn_iniciar_novo_rateio"
+            android:text="@string/btn_iniciar_novo_rateio"
             android:textAlignment="center"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="13sp"

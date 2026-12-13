@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">DivideAI</string>
+
+    <!-- MainActivity -->
+    <string name="btn_cadastro_pessoas">Register People</string>
+    <string name="desc_btn_cadastro_pessoas">Button to register split participants</string>
+    <string name="btn_lancar_despesas">Add Expenses</string>
+    <string name="desc_btn_lancar_despesas">Button to enter consumed items</string>
+    <string name="btn_ratear_conta">Split Bill</string>
+    <string name="desc_btn_ratear_conta">Button to show bill split</string>
+    <string name="btn_iniciar_novo_rateio">Start New Split</string>
+    <string name="desc_btn_iniciar_novo_rateio">Button to clear current expenses and participants</string>
+    <string name="toast_rateio_vazio">The current split is already empty. Register people to start.</string>
+    <string name="dialog_novo_rateio_titulo">Start new split?</string>
+    <string name="dialog_novo_rateio_mensagem">This will clear %1$d participant(s) and %2$d expense(s) from the current split.\n\nNames saved for autocomplete will be kept.</string>
+    <string name="dialog_cancelar">Cancel</string>
+    <string name="dialog_limpar_iniciar">Clear and start</string>
+    <string name="toast_novo_rateio_iniciado">New split started! Previous split data cleared.</string>
+
+    <!-- CadastroPessoa -->
+    <string name="label_nome">Name:</string>
+    <string name="hint_nome_cadastro">Enter name to register</string>
+    <string name="btn_cadastrar">Register</string>
+    <string name="btn_voltar">Back</string>
+    <string name="error_digite_nome">Please enter a name</string>
+    <string name="toast_pessoa_adicionada">%1$s added!</string>
+
+    <!-- LancarDespesas -->
+    <string name="label_valor">Amount:</string>
+    <string name="hint_valor_despesa">Enter expense amount</string>
+    <string name="cb_despesa_compartilhada">Shared Expense</string>
+    <string name="label_quem_paga">Who pays?</string>
+    <string name="btn_adicionar_despesa">Add Expense</string>
+    <string name="error_valor_invalido">Please enter a valid amount</string>
+    <string name="toast_cadastre_pessoas">Register people before adding specific expense.</string>
+    <string name="toast_despesa_adicionada">Expense added!</string>
+    <string name="toast_erro_salvar_despesa">Error saving expense.</string>
+
+    <!-- RatearDespesas -->
+    <string name="title_rateio_conta">Bill Split</string>
+    <string name="resumo_total_despesas">Total expenses: %1$s</string>
+    <string name="info_arredondamento">Rounding adjustment of %1$s for %2$s.</string>
+    <string name="nenhuma_pessoa_cadastrada">No people registered for splitting.</string>
+    <string name="maiores_valores_detalhe">highest values</string>
+</resources>
