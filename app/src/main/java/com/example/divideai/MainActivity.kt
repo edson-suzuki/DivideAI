@@ -35,5 +35,10 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent( this, cadastroPessoa::class.java)
             startActivity(intent)
         }
+
+        btLancarDespesas.setOnClickListener {
+            val intent = Intent( this, LancarDespesas::class.java)
+            startActivity(intent)
+        }
     }
 }

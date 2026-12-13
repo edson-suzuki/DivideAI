@@ -28,7 +28,7 @@
         app:layout_constraintTop_toBottomOf="@+id/cabecalho" />
 
     <AutoCompleteTextView
-        android:id="@+id/autoCompleteTextView"
+        android:id="@+id/actvNome"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
@@ -45,6 +45,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:text="Cadastrar"
-        app:layout_constraintStart_toStartOf="@+id/autoCompleteTextView"
-        app:layout_constraintTop_toBottomOf="@+id/autoCompleteTextView" />
+        app:layout_constraintStart_toStartOf="@+id/actvNome"
+        app:layout_constraintTop_toBottomOf="@+id/actvNome" />
 </androidx.constraintlayout.widget.ConstraintLayout>
