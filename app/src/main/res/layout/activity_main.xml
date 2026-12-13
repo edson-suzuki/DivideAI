@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:contentDescription="Botão para cadastrar os participantes do rateio"
             android:text="Cadastro de Pessoas"
-            android:textAlignment="viewStart" />
+            android:textAlignment="center" />
 
         <Button
             android:id="@+id/btLancarDespesas"
@@ -40,7 +40,7 @@
             android:layout_marginTop="16dp"
             android:contentDescription="Botão para informar os itens consumidos"
             android:text="Lançar Despesas"
-            android:textAlignment="viewStart" />
+            android:textAlignment="center" />
 
         <Button
             android:id="@+id/btRatearConta"
@@ -49,7 +49,21 @@
             android:layout_marginTop="16dp"
             android:contentDescription="Botão para mostrar o rateio da despesa"
             android:text="Ratear Conta"
-            android:textAlignment="viewStart" />
+            android:textAlignment="center" />
+
+        <Button
+            android:id="@+id/btIniciarNovoRateio"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:contentDescription="Botão para limpar as despesas e participantes do rateio atual"
+            android:text="Iniciar Novo Rateio"
+            android:textAlignment="center"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="13sp"
+            app:backgroundTint="?attr/colorSurfaceVariant"
+            app:strokeColor="?attr/colorOutlineVariant" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

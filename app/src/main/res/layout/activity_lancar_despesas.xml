@@ -73,4 +73,13 @@
         app:layout_constraintStart_toStartOf="@+id/spQuemPaga"
         app:layout_constraintTop_toBottomOf="@+id/spQuemPaga" />
 
+    <Button
+        android:id="@+id/btVoltar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:text="Voltar"
+        app:layout_constraintStart_toEndOf="@+id/btAdicionarDespesa"
+        app:layout_constraintTop_toTopOf="@+id/btAdicionarDespesa" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

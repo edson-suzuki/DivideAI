@@ -20,6 +20,7 @@ class LancarDespesas : AppCompatActivity() {
     private lateinit var etValor: EditText
     private lateinit var cbDespesaCompartilhada: CheckBox
     private lateinit var btAdicionarDespesa: Button
+    private lateinit var btVoltar: Button
     private lateinit var spQuemPaga: Spinner
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,10 +40,15 @@ class LancarDespesas : AppCompatActivity() {
         cbDespesaCompartilhada = findViewById(R.id.cbDespesaCompartilhada)
         spQuemPaga = findViewById(R.id.spQuemPaga)
         btAdicionarDespesa = findViewById(R.id.btAdicionarDespesa)
+        btVoltar = findViewById(R.id.btVoltar)
 
         carregarPessoasNoSpinner()
         configurarCheckbox()
         configurarBotaoAdicionar()
+
+        btVoltar.setOnClickListener {
+            finish()
+        }
     }
 
     private fun configurarBotaoAdicionar() {

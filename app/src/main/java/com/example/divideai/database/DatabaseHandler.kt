@@ -114,4 +114,33 @@ class DatabaseHandler(context: Context) : SQLiteOpenHelper(
         }
         return nomes
     }
+
+    fun buscarDespesas(): List<Despesa> {
+        val despesas = mutableListOf<Despesa>()
+        val db = readableDatabase
+        db.rawQuery(
+            "SELECT id, valor, compartilhada, pessoa_nome FROM Despesas ORDER BY id ASC",
+            null
+        ).use { cursor ->
+            val idIndex = cursor.getColumnIndexOrThrow("id")
+            val valorIndex = cursor.getColumnIndexOrThrow("valor")
+            val compartilhadaIndex = cursor.getColumnIndexOrThrow("compartilhada")
+            val pessoaNomeIndex = cursor.getColumnIndexOrThrow("pessoa_nome")
+            while (cursor.moveToNext()) {
+                despesas.add(
+                    Despesa(
+                        id = cursor.getLong(idIndex),
+                        valor = cursor.getDouble(valorIndex),
+                        compartilhada = cursor.getInt(compartilhadaIndex) == 1,
+                        pessoaNome = if (cursor.isNull(pessoaNomeIndex)) {
+                            null
+                        } else {
+                            cursor.getString(pessoaNomeIndex)
+                        }
+                    )
+                )
+            }
+        }
+        return despesas
+    }
 }

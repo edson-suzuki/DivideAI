@@ -47,4 +47,13 @@
         android:text="Cadastrar"
         app:layout_constraintStart_toStartOf="@+id/actvNome"
         app:layout_constraintTop_toBottomOf="@+id/actvNome" />
+
+    <Button
+        android:id="@+id/btVoltar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:text="Voltar"
+        app:layout_constraintStart_toEndOf="@+id/btCadastrar"
+        app:layout_constraintTop_toTopOf="@+id/btCadastrar" />
 </androidx.constraintlayout.widget.ConstraintLayout>

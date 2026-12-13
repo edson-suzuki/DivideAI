@@ -17,6 +17,7 @@ class cadastroPessoa : AppCompatActivity() {
     private lateinit var banco: DatabaseHandler
     private lateinit var actvNome: AutoCompleteTextView
     private lateinit var btCadastrar: Button
+    private lateinit var btVoltar: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,7 +33,8 @@ class cadastroPessoa : AppCompatActivity() {
 
         banco = DatabaseHandler(this)
         actvNome = findViewById(R.id.actvNome)
-        val btCadastrar = findViewById<Button>(R.id.btCadastrar)
+        btCadastrar = findViewById(R.id.btCadastrar)
+        btVoltar = findViewById(R.id.btVoltar)
 
         val nomes = banco.listarNomesTodasPessoas().toMutableList()
      /*   val adapter = ArrayAdapter(
@@ -68,6 +70,10 @@ class cadastroPessoa : AppCompatActivity() {
 
             actvNome.text.clear()
             Toast.makeText(this, "$nome adicionado!", Toast.LENGTH_SHORT).show()
+        }
+
+        btVoltar.setOnClickListener {
+            finish()
         }
     }
 }
