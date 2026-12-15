@@ -16,26 +16,26 @@ class DatabaseHandler(context: Context) : SQLiteOpenHelper(
 
     companion object {
         private const val DATABASE_NAME = "divideai.db"
-        private const val DATABASE_VERSION = 1
+        private const val DATABASE_VERSION = 2
     }
 
     override fun onCreate(db: SQLiteDatabase) {
         val sqlTodasPessoas = """
-            CREATE TABLE todasAsPessoas (
+            CREATE TABLE IF NOT EXISTS todasAsPessoas (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT UNIQUE
             )
         """.trimIndent()
 
         val sqlPessoaParaRatear = """
-            CREATE TABLE pessoaParaRatear (
+            CREATE TABLE IF NOT EXISTS pessoaParaRatear (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT
             )
         """.trimIndent()
 
         val sqlDespesas = """
-            CREATE TABLE Despesas (
+            CREATE TABLE IF NOT EXISTS Despesas (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 valor REAL NOT NULL,
                 compartilhada INTEGER NOT NULL,
@@ -87,7 +87,10 @@ class DatabaseHandler(context: Context) : SQLiteOpenHelper(
         db.rawQuery("SELECT nome FROM todasAsPessoas ORDER BY nome ASC", null).use { cursor ->
             val nomeIndex = cursor.getColumnIndexOrThrow("nome")
             while (cursor.moveToNext()) {
-                nomes.add(cursor.getString(nomeIndex))
+                val nome = cursor.getString(nomeIndex)
+                if (!nome.isNullOrBlank()) {
+                    nomes.add(nome)
+                }
             }
         }
         return nomes
@@ -109,7 +112,10 @@ class DatabaseHandler(context: Context) : SQLiteOpenHelper(
         db.rawQuery("SELECT nome FROM pessoaParaRatear ORDER BY nome ASC", null).use { cursor ->
             val nomeIndex = cursor.getColumnIndexOrThrow("nome")
             while (cursor.moveToNext()) {
-                nomes.add(cursor.getString(nomeIndex))
+                val nome = cursor.getString(nomeIndex)
+                if (!nome.isNullOrBlank()) {
+                    nomes.add(nome)
+                }
             }
         }
         return nomes
